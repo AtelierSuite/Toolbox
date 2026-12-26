@@ -3,7 +3,8 @@ import Charts
 
 struct RandomPieChartView: View {
 
-    @State var dataPoints: [ChartDataPoint] = []
+    // Charts crashes if a pie animates in from no data
+    @State var dataPoints: [ChartDataPoint] = Self.randomDataPoints(count: 5)
     @State var sliceCount: Float = 5
 
     var body: some View {
@@ -24,9 +25,6 @@ struct RandomPieChartView: View {
         .frame(height: 280)
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .task {
-            regenerate()
-        }
         .randomlyNavigation(title: "Chart.Pie.ViewTitle")
         .toolBottomSheet(
             text: "Shared.Generate",
@@ -43,13 +41,17 @@ struct RandomPieChartView: View {
 
     func regenerate() {
         animateChange {
-            dataPoints = (0..<Int(sliceCount)).map { index in
-                ChartDataPoint(
-                    label: String(UnicodeScalar(65 + index)!),
-                    value: Double.random(in: 5...50),
-                    color: ChartDataPoint.chartColors[index % ChartDataPoint.chartColors.count]
-                )
-            }
+            dataPoints = Self.randomDataPoints(count: Int(sliceCount))
+        }
+    }
+
+    static func randomDataPoints(count: Int) -> [ChartDataPoint] {
+        (0..<count).map { index in
+            ChartDataPoint(
+                label: String(UnicodeScalar(65 + index)!),
+                value: Double.random(in: 5...50),
+                color: ChartDataPoint.chartColors[index % ChartDataPoint.chartColors.count]
+            )
         }
     }
 }
