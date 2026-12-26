@@ -57,6 +57,7 @@
 		E42E68232F7F93980084E87F /* Exceptions for "Randomly" folder in "Intents" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Classes/DeveloperTools.swift,
 				Structs/Country.swift,
 				"Wordlist-EN.txt",
 			);

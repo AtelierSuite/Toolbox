@@ -69,8 +69,7 @@ struct Base64Decode: AppIntent {
     var text: String
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
-        guard let data = Data(base64Encoded: text),
-              let decoded = String(data: data, encoding: .utf8) else {
+        guard let decoded = DeveloperTools.base64Decode(text) else {
             throw IntentError.invalidBase64
         }
         return .result(value: decoded)
