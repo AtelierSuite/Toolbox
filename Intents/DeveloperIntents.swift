@@ -131,29 +131,8 @@ struct FormatJSON: AppIntent {
     var indentSize: JSONIndentSize
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
-        let sanitized = text
-            .replacingOccurrences(of: "\u{201C}", with: "\"")
-            .replacingOccurrences(of: "\u{201D}", with: "\"")
-            .replacingOccurrences(of: "\u{2018}", with: "'")
-            .replacingOccurrences(of: "\u{2019}", with: "'")
-        let data = Data(sanitized.utf8)
-
-        let formatted: Data
-        do {
-            let json = try JSONSerialization.jsonObject(with: data)
-            formatted = try JSONSerialization.data(
-                withJSONObject: json,
-                options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
-            )
-        } catch {
+        guard let result = try? DeveloperTools.formatJSON(text, indent: indentSize.rawValue) else {
             throw IntentError.invalidJSON
-        }
-
-        guard var result = String(data: formatted, encoding: .utf8) else {
-            throw IntentError.invalidJSON
-        }
-        if indentSize == .fourSpaces {
-            result = result.replacingOccurrences(of: "  ", with: "    ")
         }
         return .result(value: result)
     }
