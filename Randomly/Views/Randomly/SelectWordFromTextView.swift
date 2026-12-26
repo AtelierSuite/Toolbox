@@ -143,7 +143,7 @@ struct SelectWordFromTextView: View {
             case .japanese:
                 switch mode {
                 case .english:
-                    textComponents = text.components(separatedBy: .symbols
+                    textComponents = text.components(separatedBy: .letters.inverted
                         .union(.whitespacesAndNewlines))
                 case .kanjiOnly:
                     textComponents = text.components(separatedBy: japaneseKana
