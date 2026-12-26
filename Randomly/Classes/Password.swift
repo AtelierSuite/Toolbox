@@ -29,7 +29,7 @@ class Password: ObservableObject {
         var newPassword: String
         repeat {
             let chars: String = characterSet(forPolicies: policies)
-            let length: Int = secureRandomNumber(from: minLength, to: maxLength)
+            let length: Int = Int.random(in: minLength...max(minLength, maxLength))
             newPassword = String((0..<length).compactMap { _ in
                 chars.randomElement()
             })
@@ -177,17 +177,6 @@ class Password: ObservableObject {
             return 0
         } else {
             return secureRandomNumber() % to
-        }
-    }
-    // swiftlint:enable identifier_name
-
-    // swiftlint:disable identifier_name
-    func secureRandomNumber(from: Int, to: Int) -> Int {
-        let diff = to - from
-        if from == to {
-            return from
-        } else {
-            return from + (secureRandomNumber() % diff)
         }
     }
     // swiftlint:enable identifier_name

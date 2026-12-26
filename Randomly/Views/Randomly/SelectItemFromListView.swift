@@ -57,6 +57,7 @@ struct SelectItemFromListView: View {
                 }
                 .listStyle(.plain)
                 .onChange(of: items) {
+                    selectedItem = items.first { $0.id == selectedItem?.id }
                     if items.count > 0 {
                         scrollView.scrollTo(items.last!.id, anchor: .bottom)
                     }
@@ -74,7 +75,7 @@ struct SelectItemFromListView: View {
                         let picked = items.randomElement()!
                         selectedItem = picked
                         history.record(picked.value)
-                        scrollView.scrollTo(picked, anchor: .center)
+                        scrollView.scrollTo(picked.id, anchor: .center)
                     },
                     disabled: items.isEmpty,
                     copyValue: selectedItem?.value,
@@ -108,7 +109,6 @@ struct SelectItemFromListView: View {
         ) {
             Button("Shared.Clear.Confirmation.Confirm", role: .destructive) {
                 items.removeAll()
-                selectedItem = nil
             }
         } message: {
             Text("Shared.Clear.Confirmation.Message")

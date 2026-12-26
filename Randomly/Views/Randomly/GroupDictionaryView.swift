@@ -171,7 +171,7 @@ struct GroupDictionaryView: View {
     func copyGroups() {
         var text = ""
         for (index, group) in groupedItems.enumerated() {
-            text += "Group \(index + 1):\n"
+            text += String(localized: "Group.GroupLabel.\(String(index + 1))") + ":\n"
             text += group.map { "\($0.id): \($0.value)" }.joined(separator: "\n")
             text += "\n\n"
         }

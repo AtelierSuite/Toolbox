@@ -186,6 +186,10 @@ private extension ToolCatalog {
                     "shuffle", "sort", "dictionary", "pairs", "key", "value", "order",
                     "辞書", "順序", "シャッフル", "ソート", "並べ替え", "並び替え"
                 ]
+            ),
+            ToolItem(
+                .groupDict, titleKey: "Group.Dictionary", icon: "rectangle.3.group", color: .brown,
+                keywords: ["group", "team", "split", "divide", "チーム分け", "グループ分け", "班分け"]
             )
         ]
     )

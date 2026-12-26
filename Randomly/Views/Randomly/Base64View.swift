@@ -71,8 +71,7 @@ struct Base64View: View {
     func decode() {
         errorMessage = nil
         animateChange {
-            if let data = Data(base64Encoded: inputText),
-               let decoded = String(data: data, encoding: .utf8) {
+            if let decoded = DeveloperTools.base64Decode(inputText) {
                 result = decoded
             } else {
                 result = ""

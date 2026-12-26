@@ -45,26 +45,9 @@ struct FormatJSONView: View {
     func formatJSON() {
         errorMessage = nil
         do {
-            let sanitized = inputText
-                .replacingOccurrences(of: "\u{201C}", with: "\"")
-                .replacingOccurrences(of: "\u{201D}", with: "\"")
-                .replacingOccurrences(of: "\u{2018}", with: "'")
-                .replacingOccurrences(of: "\u{2019}", with: "'")
-            let data = Data(sanitized.utf8)
-            let json = try JSONSerialization.jsonObject(with: data)
-            let formatted = try JSONSerialization.data(
-                withJSONObject: json,
-                options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
-            )
-            if var string = String(data: formatted, encoding: .utf8) {
-                if indentSize == 4 {
-                    string = string.replacingOccurrences(
-                        of: "  ", with: "    "
-                    )
-                }
-                animateChange {
-                    result = string
-                }
+            let formatted = try DeveloperTools.formatJSON(inputText, indent: indentSize)
+            animateChange {
+                result = formatted
             }
         } catch {
             animateChange {

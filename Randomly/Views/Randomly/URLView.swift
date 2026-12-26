@@ -60,7 +60,7 @@ struct URLView: View {
 
     func encode() {
         animateChange {
-            result = inputText.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? inputText
+            result = DeveloperTools.urlEncode(inputText)
         }
     }
 

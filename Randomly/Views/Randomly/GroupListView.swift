@@ -157,7 +157,7 @@ struct GroupListView: View {
     func copyGroups() {
         var text = ""
         for (index, group) in groupedItems.enumerated() {
-            text += "Group \(index + 1):\n"
+            text += String(localized: "Group.GroupLabel.\(String(index + 1))") + ":\n"
             text += group.map(\.value).joined(separator: "\n")
             text += "\n\n"
         }
