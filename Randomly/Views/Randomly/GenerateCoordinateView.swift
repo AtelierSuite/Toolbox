@@ -14,7 +14,7 @@ struct GenerateCoordinateView: View {
     @State private var geocodeTask: Task<Void, Never>?
 
     var copyText: String {
-        "\(String(format: "%.6f", latitude)), \(String(format: "%.6f", longitude))"
+        CoordinateGenerator.text(latitude: latitude, longitude: longitude)
     }
 
     var body: some View {
@@ -149,32 +149,7 @@ struct GenerateCoordinateView: View {
 
     func regenerate() {
         withAnimation(.default.speed(2)) {
-            let landRegions: [(latRange: ClosedRange<Double>, lonRange: ClosedRange<Double>)] = [
-                // North America
-                (15...72, -168...(-52)),
-                // South America
-                (-56...13, -82...(-34)),
-                // Europe
-                (36...71, -10...40),
-                // Africa
-                (-35...37, -18...52),
-                // Asia
-                (-10...77, 26...180),
-                // Australia/Oceania
-                (-47...(-10), 113...180),
-                // Additional Asia/Russia
-                (40...77, -180...(-130))
-            ]
-
-            if Double.random(in: 0...1) < 0.8 {
-                let region = landRegions.randomElement()!
-                latitude = Double.random(in: region.latRange)
-                longitude = Double.random(in: region.lonRange)
-            } else {
-                latitude = Double.random(in: -90...90)
-                longitude = Double.random(in: -180...180)
-            }
-
+            (latitude, longitude) = CoordinateGenerator.random()
             position = .camera(MapCamera(
                 centerCoordinate: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
                 distance: 10000000
