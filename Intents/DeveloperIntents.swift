@@ -86,8 +86,7 @@ struct URLEncode: AppIntent {
     var text: String
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
-        let encoded = text.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? text
-        return .result(value: encoded)
+        return .result(value: DeveloperTools.urlEncode(text))
     }
 }
 
