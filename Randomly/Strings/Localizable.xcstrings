@@ -9578,13 +9578,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Randomly"
+            "value" : "Toolbox"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ランダムリー"
+            "value" : "Toolbox"
           }
         }
       }

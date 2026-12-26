@@ -107,7 +107,7 @@ extension RandomlyView {
 
     var moreSheet: some View {
         NavigationStack {
-            MoreList(repoName: "katagaki/Random", viewPath: ViewPath.moreAttributions) {
+            MoreList(repoName: "AtelierSuite/Toolbox", viewPath: ViewPath.moreAttributions) {
                 Section {
                     NavigationLink(value: ViewPath.moreWordlistEnglish) {
                         Text(NSLocalizedString("Dataset.Wordlist", comment: ""))
