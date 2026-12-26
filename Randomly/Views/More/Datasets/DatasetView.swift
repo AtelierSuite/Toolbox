@@ -24,12 +24,9 @@ struct DatasetView: View {
         .navigationTitle(NSLocalizedString(dataset.name, comment: ""))
         .listStyle(.plain)
         .searchable(text: $searchTerm)
-        .onChange(of: searchTerm) { oldValue, newValue in
-            if newValue.contains(oldValue) {
-                data = data.filter({$0.lowercased().contains(newValue.lowercased())})
-            } else {
-                searchResults = data.filter({$0.lowercased().contains(newValue.lowercased())})
-            }
+        .onChange(of: searchTerm) { _, newValue in
+            let term = newValue.lowercased()
+            searchResults = data.filter { $0.lowercased().contains(term) }
         }
         .onAppear {
             let path = Bundle.main.path(forResource: dataset.fileName,
