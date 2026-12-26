@@ -29,7 +29,7 @@ struct RandomPieChartView: View {
         .toolBottomSheet(
             text: "Shared.Generate",
             action: regenerate,
-            copyValue: dataPoints.map { "\($0.label): \(Int($0.value))%" }.joined(separator: ", ")
+            copyValue: percentages
         ) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Chart.SliceCount.\(String(Int(sliceCount)))")
@@ -37,6 +37,13 @@ struct RandomPieChartView: View {
                 Slider(value: $sliceCount, in: 2...10, step: 1)
             }
         }
+    }
+
+    var percentages: String {
+        let total = dataPoints.reduce(0) { $0 + $1.value }
+        return dataPoints
+            .map { "\($0.label): \(Int(($0.value / total * 100).rounded()))%" }
+            .joined(separator: ", ")
     }
 
     func regenerate() {
