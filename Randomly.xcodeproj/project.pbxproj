@@ -54,6 +54,13 @@
 			);
 			target = E42E68122F7F93980084E87F /* Intents */;
 		};
+		E42E68232F7F93980084E87F /* Exceptions for "Randomly" folder in "Intents" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"Wordlist-EN.txt",
+			);
+			target = E42E68122F7F93980084E87F /* Intents */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -61,6 +68,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				E420ACBE2F34E3E900918578 /* Exceptions for "Randomly" folder in "Randomly" target */,
+				E42E68232F7F93980084E87F /* Exceptions for "Randomly" folder in "Intents" target */,
 			);
 			path = Randomly;
 			sourceTree = "<group>";
