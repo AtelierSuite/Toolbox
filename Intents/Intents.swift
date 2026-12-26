@@ -386,8 +386,7 @@ struct SelectEmoji: AppIntent {
         0x1FA00...0x1FA6F,
         0x1FA70...0x1FAFF,
         0x2600...0x26FF,
-        0x2700...0x27BF,
-        0x1F1E0...0x1F1FF
+        0x2700...0x27BF
     ]
 
     private static let allEmoji: [String] = {
@@ -396,7 +395,7 @@ struct SelectEmoji: AppIntent {
                 guard let scalar = Unicode.Scalar(value) else { return nil }
                 let character = Character(scalar)
                 guard character.unicodeScalars.first.map({
-                    $0.properties.isEmoji && $0.value > 0x238C
+                    $0.properties.isEmoji && !$0.properties.isEmojiModifier && $0.value > 0x238C
                 }) == true else { return nil }
                 return String(character)
             }

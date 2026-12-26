@@ -13,8 +13,7 @@ struct PickEmojiView: View {
         0x1FA00...0x1FA6F, // Chess Symbols / Extended-A
         0x1FA70...0x1FAFF, // Symbols and Pictographs Extended-A
         0x2600...0x26FF,   // Misc Symbols
-        0x2700...0x27BF,   // Dingbats
-        0x1F1E0...0x1F1FF  // Flags (Regional Indicators)
+        0x2700...0x27BF    // Dingbats
     ]
 
     static let allEmoji: [String] = {
@@ -61,6 +60,6 @@ struct PickEmojiView: View {
 private extension Character {
     var isEmoji: Bool {
         guard let scalar = unicodeScalars.first else { return false }
-        return scalar.properties.isEmoji && scalar.value > 0x238C
+        return scalar.properties.isEmoji && !scalar.properties.isEmojiModifier && scalar.value > 0x238C
     }
 }
