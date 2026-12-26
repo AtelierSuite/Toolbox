@@ -74,7 +74,7 @@ struct SelectItemFromListView: View {
                         let picked = items.randomElement()!
                         selectedItem = picked
                         history.record(picked.value)
-                        scrollView.scrollTo(picked, anchor: .center)
+                        scrollView.scrollTo(picked.id, anchor: .center)
                     },
                     disabled: items.isEmpty,
                     copyValue: selectedItem?.value,
