@@ -7,7 +7,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Randomly"
+            "value" : "Toolbox"
           }
         }
       },
@@ -20,7 +20,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Randomly"
+            "value" : "Toolbox"
           }
         }
       },

@@ -1,8 +1,8 @@
 {
   "fill": {
     "linear-gradient": [
-      "display-p3:0.95,0.98,0.95,1.0",
-      "display-p3:0.82,0.92,0.85,1.0"
+      "display-p3:0.99,0.99,1.0,1.0",
+      "display-p3:0.90,0.92,0.96,1.0"
     ],
     "orientation": {
       "start": {
@@ -26,7 +26,7 @@
             {
               "appearance": "dark",
               "value": {
-                "solid": "display-p3:0.95,0.99,0.96,1.0"
+                "solid": "display-p3:1,1,1,1"
               }
             }
           ]
@@ -36,18 +36,17 @@
         "enabled": true,
         "value": 0.2
       },
-      "specular": true,
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.45
-      }
+        "opacity": 0.3
+      },
+      "specular": "inside"
     },
     {
       "name": "Tiles",
       "layers": [
         {
           "name": "Top Left Emerald",
-          "image-name": "tile-tl.svg",
           "fill": {
             "linear-gradient": [
               "display-p3:0.44,0.88,0.42,1.0",
@@ -63,11 +62,20 @@
                 "y": 1
               }
             }
-          }
+          },
+          "opacity": 0.85,
+          "image-name-specializations": [
+            {
+              "appearance": "dark",
+              "value": "dark-tile-tl.svg"
+            },
+            {
+              "value": "tile-tl.svg"
+            }
+          ]
         },
         {
           "name": "Top Right Blue",
-          "image-name": "tile-tr.svg",
           "fill": {
             "linear-gradient": [
               "display-p3:0.32,0.72,0.98,1.0",
@@ -83,11 +91,20 @@
                 "y": 1
               }
             }
-          }
+          },
+          "opacity": 0.85,
+          "image-name-specializations": [
+            {
+              "appearance": "dark",
+              "value": "dark-tile-tr.svg"
+            },
+            {
+              "value": "tile-tr.svg"
+            }
+          ]
         },
         {
           "name": "Bottom Left Amber",
-          "image-name": "tile-bl.svg",
           "fill": {
             "linear-gradient": [
               "display-p3:0.99,0.76,0.22,1.0",
@@ -103,11 +120,20 @@
                 "y": 1
               }
             }
-          }
+          },
+          "opacity": 0.85,
+          "image-name-specializations": [
+            {
+              "appearance": "dark",
+              "value": "dark-tile-bl.svg"
+            },
+            {
+              "value": "tile-bl.svg"
+            }
+          ]
         },
         {
           "name": "Bottom Right Coral",
-          "image-name": "tile-br.svg",
           "fill": {
             "linear-gradient": [
               "display-p3:0.98,0.46,0.42,1.0",
@@ -123,19 +149,29 @@
                 "y": 1
               }
             }
-          }
+          },
+          "opacity": 0.85,
+          "image-name-specializations": [
+            {
+              "appearance": "dark",
+              "value": "dark-tile-br.svg"
+            },
+            {
+              "value": "tile-br.svg"
+            }
+          ]
         }
       ],
       "translucency": {
         "enabled": true,
-        "value": 0.36
+        "value": 0.5
       },
       "blur-material": 0.35,
-      "specular": true,
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.65
-      }
+        "opacity": 0.38
+      },
+      "specular": "outside"
     }
   ],
   "supported-platforms": {
