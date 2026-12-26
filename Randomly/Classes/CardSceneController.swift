@@ -144,7 +144,8 @@ final class CardSceneController: NSObject, ObservableObject {
     func handleTap(at point: CGPoint, in view: SCNView) {
         let hits = view.hitTest(point, options: [.searchMode: SCNHitTestSearchMode.closest.rawValue])
         guard let hitNode = hits.first?.node,
-              hitNode.parent === cardsContainer else { return }
+              hitNode.parent === cardsContainer,
+              !hitNode.hasActions else { return }
 
         let isFaceUp = hitNode.eulerAngles.x < 0
         let startRotX = hitNode.eulerAngles.x
