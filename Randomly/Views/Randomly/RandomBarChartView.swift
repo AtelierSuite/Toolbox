@@ -35,6 +35,9 @@ struct RandomBarChartView: View {
     }
 
     func regenerate() {
+        #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+        dataPoints = ScreenshotTools.points(count: Int(barCount))
+        #else
         animateChange {
             dataPoints = (0..<Int(barCount)).map { index in
                 ChartDataPoint(
@@ -44,5 +47,6 @@ struct RandomBarChartView: View {
                 )
             }
         }
+        #endif
     }
 }
