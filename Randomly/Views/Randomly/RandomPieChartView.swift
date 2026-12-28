@@ -53,6 +53,9 @@ struct RandomPieChartView: View {
     }
 
     static func randomDataPoints(count: Int) -> [ChartDataPoint] {
+        #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+        ScreenshotTools.points(count: count)
+        #else
         (0..<count).map { index in
             ChartDataPoint(
                 label: String(UnicodeScalar(65 + index)!),
@@ -60,5 +63,6 @@ struct RandomPieChartView: View {
                 color: ChartDataPoint.chartColors[index % ChartDataPoint.chartColors.count]
             )
         }
+        #endif
     }
 }

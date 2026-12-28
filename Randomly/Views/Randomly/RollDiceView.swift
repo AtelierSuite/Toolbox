@@ -60,6 +60,9 @@ struct RollDiceView: View {
             controller.updateAppearance(isDark: newValue == .dark)
         }
         .onAppear {
+            #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+            lastDiceCount = controller.rolledValues.count
+            #endif
             controller.updateAppearance(isDark: colorScheme == .dark)
         }
         .toolbarColorScheme(colorScheme, for: .navigationBar)
