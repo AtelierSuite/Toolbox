@@ -76,9 +76,11 @@ struct GenerateColorView: View {
         .scrollIndicators(.hidden)
         .scrollBounceBehavior(.basedOnSize)
         .sensoryFeedback(.success, trigger: copyFeedbackTrigger)
-        .task {
-            regenerate()
-        }
+        #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+        .task { (red, green, blue) = (85, 86, 203) }
+        #else
+        .task { regenerate() }
+        #endif
         .onDisappear {
             copyResetTask?.cancel()
         }

@@ -115,9 +115,14 @@ struct SelectItemFromListView: View {
         }
         .persistItems(key: "selectItems", items: $items)
         .onAppear {
+            #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+            items = ListStore.load(key: "selectItems")
+            selectedItem = items.first { $0.id == "club-5" }
+            #else
             if !items.isEmpty {
                 focusedField = .newItemField
             }
+            #endif
         }
     }
 }

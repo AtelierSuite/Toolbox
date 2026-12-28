@@ -20,7 +20,11 @@ struct PickNumberLetterWordView: View {
         LargeDisplayTextView(result, fontSize: 200)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .task {
+                #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+                result = "42"
+                #else
                 regenerate()
+                #endif
             }
             .randomlyNavigation(title: LocalizedStringKey(mode.rawValue))
             .resultHistory($history) { item in

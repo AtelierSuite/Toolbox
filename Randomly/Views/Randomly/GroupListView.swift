@@ -130,9 +130,17 @@ struct GroupListView: View {
         }
         .persistItems(key: "groupListItems", items: $items)
         .onAppear {
+            #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+            items = ListStore.load(key: "groupListItems")
+            groupCount = 3
+            groupedItems = (0..<3).map { group in
+                items.enumerated().compactMap { $0.offset % 3 == group ? $0.element : nil }
+            }
+            #else
             if !items.isEmpty {
                 focusedField = .newItemField
             }
+            #endif
         }
     }
 

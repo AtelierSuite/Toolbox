@@ -4,13 +4,10 @@ import SwiftUI
 import UIKit
 
 final class DiceSceneController: NSObject, ObservableObject {
-
     let scene = SCNScene()
     let cameraNode = SCNNode()
-
     @Published private(set) var rolledValues: [Int] = []
     @Published private(set) var isRolling: Bool = false
-
     var total: Int { rolledValues.reduce(0, +) }
 
     private let diceContainer = SCNNode()
@@ -35,6 +32,9 @@ final class DiceSceneController: NSObject, ObservableObject {
         configureLighting()
         configureArena()
         scene.rootNode.addChildNode(diceContainer)
+        #if DEBUG && ATELIER_SCREENSHOTS && targetEnvironment(simulator)
+        rolledValues = ScreenshotTools.placeDice(in: diceContainer)
+        #endif
         updateAppearance(isDark: UITraitCollection.current.userInterfaceStyle == .dark)
     }
 

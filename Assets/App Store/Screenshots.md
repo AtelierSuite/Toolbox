@@ -1,6 +1,10 @@
 # Toolbox screenshots
 
-Run these commands from this directory. The Swift composer lists the shot IDs and both localized headlines in display order.
+Each device has eight scenes in English and Japanese. The mobile images fill the canvas edge to edge. The composer adds no text or device frame.
+
+iPhone uses 1242 × 2688 pixels. To export at the original 1206 × 2622 resolution, run `./compose.swift "iPhone 6.3"`. iPad uses 2064 × 2752 pixels.
+
+Run these commands from this directory. The list shows the device, shot ID and both scene names in display order. The names are for review only.
 
 ```sh
 ./compose.swift --list
@@ -27,4 +31,32 @@ DEVICE=iPad SKIP_BUILD=1 ./capture.sh en ja
 
 Use SCREENSHOT_ROOT to direct raw captures and exports to a separate directory. Without it, Raw and the device folders here are used. Keep the same root for capture, composition and verification. Set ONLY to a comma-separated list of IDs for retakes. Use SKIP_BUILD=1 only with a current build. DERIVED_DATA must be outside the project.
 
-Verification checks the exact ID sets in English and Japanese, distinct captures, one-line headlines, glyph bounds, canvas size, RGB opacity and the complete rendered output. Review the images together for content, localization and unexpected UI before using them.
+The Swift verifier checks scene counts, matching IDs in both languages, distinct captures, canvas size and RGB opacity. It recomposes each export and compares the pixels. Inspect the native UI in both languages for legibility, missing content, open alerts and cropping. The older images in `Archive` are excluded.
+
+## Shot list
+
+### iPhone
+
+| ID | English | 日本語 |
+| --- | --- | --- |
+| `01-tools` | Pick from dozens of tools | 多彩なツールをひとつに |
+| `02-charts` | Generate charts | グラフをすぐに生成 |
+| `03-lists` | Sort and shuffle lists | リストを整理 |
+| `04-color` | Color generator | 色を作る |
+| `05-groups` | Team maker | グループ分け |
+| `06-numbers` | Number picker | 数字を選択 |
+| `07-dice` | Roll dice | サイコロ |
+| `08-choice` | Choose an item | リストから選択 |
+
+### iPad
+
+| ID | English | 日本語 |
+| --- | --- | --- |
+| `01-tools` | Pick from dozens of tools | 多彩なツールをひとつに |
+| `02-charts` | Generate charts | グラフをすぐに生成 |
+| `03-lists` | Sort and shuffle lists | リストを整理 |
+| `04-color` | Color generator | 色を作る |
+| `05-groups` | Team maker | グループ分け |
+| `06-numbers` | Number picker | 数字を選択 |
+| `07-dice` | Roll dice | サイコロ |
+| `08-choice` | Choose an item | リストから選択 |
